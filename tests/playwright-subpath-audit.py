@@ -83,6 +83,25 @@ def main():
                 page.locator('[data-pro-sample="team-rollup"]').click()
                 assert "UNIFIED_CFO_FINOPS_ROLLUP_V1" in page.locator("#pro-sample-preview").inner_text()
 
+                # Verify exact 3 live Polar.sh checkout anchors & zero pending-mint placeholders
+                polar_anchors = page.evaluate(
+                    """() => Array.from(document.querySelectorAll('a[href^="https://buy.polar.sh/"]'))
+                      .map((a) => ({
+                        href: a.getAttribute('href'),
+                        target: a.getAttribute('target') || '',
+                        rel: a.getAttribute('rel') || '',
+                      }))"""
+                )
+                expected_polar = {
+                    "https://buy.polar.sh/polar_cl_pU3ngu6wN1TKhyR8FjNNkXLnlZWBPOpqKQ74B48V3yM",
+                    "https://buy.polar.sh/polar_cl_Q3N77m9KDWeIUmbHWWhPd9IZoivWlhNEWR94H0sZx3h",
+                    "https://buy.polar.sh/polar_cl_ip6Q4liImTa6AukpEtmfyLCRT2JBkiQ6raHj50oRIyj",
+                }
+                assert {a["href"] for a in polar_anchors} == expected_polar, f"{label}: Polar anchors mismatch {polar_anchors}"
+                for a in polar_anchors:
+                    assert a["target"] == "_blank" and "noopener" in a["rel"] and "noreferrer" in a["rel"], f"{label}: unsafe Polar link {a}"
+                assert page.locator('[data-polar-status="pending-mint"]').count() == 0, f"{label}: pending-mint still in DOM"
+
                 # Check legal pages return 200 & 0 console errors
                 for legal in ["privacy.html", "terms.html", "refund.html"]:
                     resp = page.goto(f"{base_url}{legal}", wait_until="networkidle")

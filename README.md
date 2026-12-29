@@ -7,8 +7,12 @@
 [![BigInt Micro-USD](https://img.shields.io/badge/Math-BigInt%201e--6%20USD-f59e0b.svg)](./src/core/microcent-ledger.ts)
 [![Strict CSP Offline](https://img.shields.io/badge/Studio-Strict%20CSP%20Offline-a855f7.svg)](./docs/index.html)
 
-- **Zero-Install Offline Configurator & MCP X-Ray (`docs/`):** 100% browser-local Strict CSP (`connect-src 'none'`, `0` telemetry, `0` uploads)
+- **Live Offline Strict-CSP Configurator & MCP X-Ray:** [https://ngrey9.github.io/burnclamp/](https://ngrey9.github.io/burnclamp/) (`connect-src 'none'`, `0` telemetry, `0` uploads)
 - **Zero-Dependency Runtime:** Pure Node.js `>= 24` TypeScript + built-in `node:sqlite` WAL (`"dependencies": {}`) + non-root Alpine `Dockerfile`
+- **Live Polar.sh USD Checkout (Instant License Key + Reproducible `.zip` + `.sha256` · 14-Day Refund):**
+  - **Solo Builder Pack (`$9 USD` one-time · `BCLAMP-SOLO-`, 3 activations):** [https://buy.polar.sh/polar_cl_pU3ngu6wN1TKhyR8FjNNkXLnlZWBPOpqKQ74B48V3yM](https://buy.polar.sh/polar_cl_pU3ngu6wN1TKhyR8FjNNkXLnlZWBPOpqKQ74B48V3yM)
+  - **Agency Chargeback Pack (`$19 USD` one-time · `BCLAMP-AGENCY-`, 10 activations):** [https://buy.polar.sh/polar_cl_Q3N77m9KDWeIUmbHWWhPd9IZoivWlhNEWR94H0sZx3h](https://buy.polar.sh/polar_cl_Q3N77m9KDWeIUmbHWWhPd9IZoivWlhNEWR94H0sZx3h)
+  - **Startup FinOps & Compliance Pack (`$39 USD` one-time · `BCLAMP-TEAM-`, 50 activations):** [https://buy.polar.sh/polar_cl_ip6Q4liImTa6AukpEtmfyLCRT2JBkiQ6raHj50oRIyj](https://buy.polar.sh/polar_cl_ip6Q4liImTa6AukpEtmfyLCRT2JBkiQ6raHj50oRIyj)
 - **Customer Licenses & Invoices:** [Polar.sh Customer Portal](https://polar.sh/ngrey9-studio/portal) · [VeriStack Studio](https://ngrey9.github.io/veristack-studio/)
 
 ---
@@ -79,12 +83,17 @@ The complete CLI, 32-model `BigInt` pricing engine, MCP X-Ray, circuit-breaker, 
 
 Optional commercial **BurnClamp Pro Packs** are strictly isolated from this public MIT repo (`0` `pro-packs/` or commercial `.zip` files in public Git) and delivered as instant License Key + reproducible `.zip` + `.sha256` via **Polar.sh (Merchant of Record)** with a [14-day money-back guarantee](./docs/refund.html):
 
-| Edition | One-Time Price | Target Buyer | Included Commercial Add-Ons |
+| Edition | One-Time Price | Target Buyer | Included Commercial Add-Ons & Live Polar.sh Checkout |
 | :--- | :---: | :--- | :--- |
-| **MIT Open Core** | **`$0` Forever** | All developers | Full CLI, MCP X-Ray, 4 profiles, DLP redactor, SQLite WAL SHA-256 ledger, stdio MCP server, Docker, offline configurator |
-| **Solo Builder Pack** | **`$9` Once** *(Polar SKU pending mint)* | Indie devs & Claude/Cursor users | Multi-IDE hook pack (Claude Code `PreToolUse`/`PostToolUse`, Cursor/Windsurf/Cline guide), 15 pre-tuned MCP server pruning recipes, 240s prompt-cache TTL alert watcher |
-| **Agency Chargeback Pack** | **`$19` Once** *(up to 10 seats · Polar SKU pending mint)* | Agencies & AI studios | Everything in `$9` + multi-client retainer chargeback exporter (CWE-1236 CSV + printable HTML invoice), SSRF-hardened Slack/Discord/Teams alert router, n8n weekly margin workflow |
-| **Startup FinOps & Compliance Pack** | **`$39` Once** *(unlimited org seats + VAT/GST invoice · Polar SKU pending mint)* | Startups, CTOs & EU FinOps teams | Everything in `$19` + SHA-pinned org GitHub Actions PR cost gate, custom ReDoS-checked DLP builder, SOC2/ISO27001/EU AI Act evidence pack, unified **BurnClamp + DataExit Kit + RunnerFuse** CFO rollup script |
+| **MIT Open Core** | **`$0` Forever** | All developers | Full CLI, MCP X-Ray, 4 profiles, DLP redactor, SQLite WAL SHA-256 ledger, stdio MCP server, Docker, offline configurator ([Live Studio](https://ngrey9.github.io/burnclamp/)) |
+| **Solo Builder Pack** | **`$9 USD` Once** *(`BCLAMP-SOLO-` · 3 act.)* | Indie devs & Claude/Cursor users | Multi-IDE hook pack (Claude Code `PreToolUse`/`PostToolUse`, Cursor/Windsurf/Cline guide), 15 pre-tuned MCP server pruning recipes, 240s prompt-cache TTL alert watcher + `burnclamp-solo-v1.0.0.zip` (`80,035 B`) & `.sha256` · [Buy Solo Builder — $9 via Polar.sh](https://buy.polar.sh/polar_cl_pU3ngu6wN1TKhyR8FjNNkXLnlZWBPOpqKQ74B48V3yM) |
+| **Agency Chargeback Pack** | **`$19 USD` Once** *(`BCLAMP-AGENCY-` · 10 act.)* | Agencies & AI studios | Everything in `$9` + multi-client retainer chargeback exporter (CWE-1236 CSV + printable HTML invoice), SSRF-hardened Slack/Discord/Teams alert router, n8n weekly margin workflow + `burnclamp-agency-v1.0.0.zip` (`85,772 B`) & `.sha256` · [Buy Agency Pack — $19 via Polar.sh](https://buy.polar.sh/polar_cl_Q3N77m9KDWeIUmbHWWhPd9IZoivWlhNEWR94H0sZx3h) |
+| **Startup FinOps & Compliance Pack** | **`$39 USD` Once** *(`BCLAMP-TEAM-` · 50 act. + VAT/GST invoice)* | Startups, CTOs & EU FinOps teams | Everything in `$19` + SHA-pinned org GitHub Actions PR cost gate, custom ReDoS-checked DLP builder, SOC2/ISO27001/EU AI Act evidence pack, unified **BurnClamp + DataExit Kit + RunnerFuse** CFO rollup script + `burnclamp-team-v1.0.0.zip` (`90,428 B`) & `.sha256` · [Buy Startup Team — $39 via Polar.sh](https://buy.polar.sh/polar_cl_ip6Q4liImTa6AukpEtmfyLCRT2JBkiQ6raHj50oRIyj) |
+
+> **Commercial Archive Integrity (`.zip` + `.sha256`):** Paid Pro Packs are delivered exclusively through Polar.sh File Download Benefit (kept strictly isolated from this MIT public repo). Verify your downloaded archive offline against these SHA-256 digests:
+> - `burnclamp-solo-v1.0.0.zip` (`80,035 B`): `019aabb93bcd0c9c4475087d33cc0956810655b04f46c5b1d506a2c3575e9635`
+> - `burnclamp-agency-v1.0.0.zip` (`85,772 B`): `21341862f65e93de7454ab6958737668e47ad58d650e611137b4c6ec1af89616`
+> - `burnclamp-team-v1.0.0.zip` (`90,428 B`): `6f50387b9f2f717519029f09fbb010260a13facf453e047cc74479f5cf14bc5d`
 
 ---
 

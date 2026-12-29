@@ -80,6 +80,40 @@ describe("BurnClamp Docs Strict-CSP, Zero-XSS, Zero-Leak & Browser Engine Parity
     }
   });
 
+  it("verifies exact 3 live Polar.sh checkout URLs, safe target/rel attributes, 0 pending-mint leftovers, and Pro ZIP SHA-256 digests", () => {
+    const expectedPolar = new Set([
+      "https://buy.polar.sh/polar_cl_pU3ngu6wN1TKhyR8FjNNkXLnlZWBPOpqKQ74B48V3yM",
+      "https://buy.polar.sh/polar_cl_Q3N77m9KDWeIUmbHWWhPd9IZoivWlhNEWR94H0sZx3h",
+      "https://buy.polar.sh/polar_cl_ip6Q4liImTa6AukpEtmfyLCRT2JBkiQ6raHj50oRIyj",
+    ]);
+    const expectedShas = [
+      "019aabb93bcd0c9c4475087d33cc0956810655b04f46c5b1d506a2c3575e9635",
+      "21341862f65e93de7454ab6958737668e47ad58d650e611137b4c6ec1af89616",
+      "6f50387b9f2f717519029f09fbb010260a13facf453e047cc74479f5cf14bc5d",
+    ];
+
+    const indexHtml = readFileSync(join(DOCS, "index.html"), "utf8");
+    const readmeMd = readFileSync(join(ROOT, "README.md"), "utf8");
+
+    assert.equal(/pending-mint|pending\s+mint/i.test(indexHtml), false, "docs/index.html still has pending-mint placeholder");
+    assert.equal(/pending-mint|pending\s+mint/i.test(readmeMd), false, "README.md still has pending-mint placeholder");
+
+    const indexPolar = [...indexHtml.matchAll(/https:\/\/buy\.polar\.sh\/[A-Za-z0-9_-]+/g)].map((m) => m[0]);
+    assert.equal(indexPolar.length, 3, `Expected 3 live Polar.sh links in docs/index.html, got ${indexPolar.length}`);
+    assert.deepEqual(new Set(indexPolar), expectedPolar, "docs/index.html Polar.sh checkout URLs mismatch");
+
+    for (const url of expectedPolar) {
+      assert.ok(readmeMd.includes(url), `README.md missing live Polar.sh URL ${url}`);
+      const safeAnchorRe = new RegExp(`<a\\b[^>]*href="${url}"[^>]*target="_blank"[^>]*rel="noopener noreferrer"`);
+      assert.match(indexHtml, safeAnchorRe, `docs/index.html anchor for ${url} missing target="_blank" rel="noopener noreferrer"`);
+    }
+
+    for (const sha of expectedShas) {
+      assert.ok(readmeMd.includes(sha), `README.md missing Pro ZIP SHA-256 ${sha}`);
+      assert.ok(indexHtml.includes(sha), `docs/index.html missing Pro ZIP SHA-256 ${sha}`);
+    }
+  });
+
   it("verifies browser engine BigInt ROI, MCP Bloat X-Ray, and 4-profile artifact generator in node:vm", () => {
     const appJs = readFileSync(join(DOCS, "app.js"), "utf8");
     const sandbox = { globalThis: {} };
