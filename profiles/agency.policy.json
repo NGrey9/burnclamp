@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "profile": "agency",
+  "projectTag": "client-portal",
+  "clientTag": "client-acme",
+  "currency": "USD",
+  "eurRateBps": 9200,
+  "budgets": {
+    "maxSessionUsd": "10.00",
+    "maxDailyUsd": "40.00",
+    "maxMonthlyUsd": "250.00",
+    "warnAtPercent": 70
+  },
+  "mcpXray": {
+    "maxServerTokens": 6000,
+    "maxTotalToolTokens": 18000,
+    "maxSingleToolTokens": 400,
+    "allowedServers": ["postgres-readonly", "fetch"],
+    "blockedServers": ["filesystem"]
+  },
+  "loopFuse": {
+    "maxIdenticalToolCalls": 4,
+    "windowSeconds": 60,
+    "maxTotalToolCallsPerSession": 100,
+    "cacheTtlSeconds": 300,
+    "minContextTokensForCacheWarn": 6000
+  },
+  "dlp": {
+    "enabled": true,
+    "tripOnSecretLeak": true,
+    "redactEmails": true,
+    "redactPaymentCards": true,
+    "redactIbans": true
+  }
+}

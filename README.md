@@ -1,0 +1,100 @@
+# BurnClamp — Local-First BYOK AI Agent & MCP FinOps Circuit-Breaker
+
+**Stop paying `$79–$1,200/mo` for cloud LLM FinOps SaaS — and stop waking up to `$500+` Claude Code, Cursor & MCP token bills.**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
+[![Node.js >= 24](https://img.shields.io/badge/Node.js-%3E%3D24%20(0%20Deps)-38bdf8.svg)](./package.json)
+[![BigInt Micro-USD](https://img.shields.io/badge/Math-BigInt%201e--6%20USD-f59e0b.svg)](./src/core/microcent-ledger.ts)
+[![Strict CSP Offline](https://img.shields.io/badge/Studio-Strict%20CSP%20Offline-a855f7.svg)](./docs/index.html)
+
+- **Zero-Install Offline Configurator & MCP X-Ray (`docs/`):** 100% browser-local Strict CSP (`connect-src 'none'`, `0` telemetry, `0` uploads)
+- **Zero-Dependency Runtime:** Pure Node.js `>= 24` TypeScript + built-in `node:sqlite` WAL (`"dependencies": {}`) + non-root Alpine `Dockerfile`
+- **Customer Licenses & Invoices:** [Polar.sh Customer Portal](https://polar.sh/ngrey9-studio/portal) · [VeriStack Studio](https://ngrey9.github.io/veristack-studio/)
+
+---
+
+## Why BurnClamp?
+
+1. **MCP Tool-Definition Bloat:** Connecting 5–6 MCP servers (GitHub, Notion, Firecrawl, Linear, Playwright) injects **60,000–85,000+ upfront tokens** into *every turn* before you type a word.
+2. **Silent Agent Loops & 5-Min Prompt-Cache TTL Cliffs:** Unattended agent retries and 5-minute idle cache expirations quietly multiply session spend 5–10×.
+3. **1/10th SaaS Cost Without Telemetry Lock-In:** Incumbent FinOps & observability SaaS (`Costory €250–€1,200/mo`, `Vantage $200/mo`, `Oodle AI $200+/mo`, `Langfuse Pro $199/mo`, `Helicone Pro $79/mo+`) charge recurring monthly taxes and ingest your metadata. BurnClamp runs **100% locally** under MIT (`$0` forever) with optional **`$9 / $19 / $39` one-time** customizable Pro Packs.
+
+---
+
+## 1-Command Quickstart (Node 24 · Zero `npm install`)
+
+```bash
+# 1. X-Ray an MCP config & emit a pruned .mcp.pruned.json cutting 40-85% upfront token tax
+node src/cli.ts xray fixtures/mcp-bloated-6servers.json --model claude-sonnet-4-5 --emit-pruned .mcp.pruned.json --format md
+
+# 2. Generate a customizable policy for your workflow (solo | agency | compliance | ci-fleet)
+node src/cli.ts init --profile agency --project client-portal --client acme-corp --out burnclamp.policy.json
+
+# 3. Run the deterministic circuit-breaker against a session transcript (exit 0 = PASS, exit 2 = TRIPPED)
+node src/cli.ts guard fixtures/claude-session-runaway.jsonl --policy profiles/agency.policy.json --db ledger.sqlite --format md
+
+# 4. Export CWE-1236 formula-safe CSV chargeback ledger & verify SHA-256 tamper-evident chain
+node src/cli.ts report --db ledger.sqlite --format csv --out chargeback.csv
+node src/cli.ts audit-verify --db ledger.sqlite
+```
+
+### Run via Docker (Non-Root Alpine · Read-Only Friendly)
+
+```bash
+docker build -t burnclamp .
+docker run --rm -v "$(pwd)/fixtures:/data:ro" burnclamp xray /data/mcp-bloated-6servers.json --format md
+```
+
+### Connect Native `stdio` MCP Server (Claude Desktop / Cursor / Claude Code)
+
+Exposes `burnclamp_budget_status` and `burnclamp_audit_mcp_config` over JSON-RPC 2.0 (`NDJSON` & `Content-Length`):
+
+```json
+{
+  "mcpServers": {
+    "burnclamp": {
+      "command": "node",
+      "args": ["/absolute/path/to/burnclamp/src/mcp-server.ts"]
+    }
+  }
+}
+```
+
+---
+
+## 4 Built-In Customizable Profiles (`profiles/*.policy.json`)
+
+| Profile | Hard Spend Caps (`BigInt`) | MCP Bloat Guard | Loop & Cache Fuse | DLP & Audit Mode |
+| :--- | :--- | :--- | :--- | :--- |
+| **`solo`** *("Ramen Hard-Stop")* | `$5/sess` · `$25/day` · `$120/mo` | Max `4.5k` tok/server · `15k` total | `4` identical/60s · `300s` cache-TTL warn | API keys, Luhn PAN, MOD-97 IBAN redacted |
+| **`agency`** *("Client Chargeback")* | `$10/sess` · `$40/day` · `$250/mo` | Max `6k` tok/server · blocks `filesystem` | `4` identical/60s · `100` calls/sess | **Trip on secret/PII leak** + CWE-1236 Client CSV |
+| **`compliance`** *("EU Zero-Cloud")* | `$15/sess` · `$75/day` · `$600/mo` (`EUR`) | Allowlist `dataexit-eu-act`, `craguard` | `3` identical/60s · `60` calls/sess | Full Luhn/IBAN/Email trip + SHA-256 WAL chain |
+| **`ci-fleet`** *("Overnight Loop Fuse")* | `$2/PR` · `$15/day` · `$150/mo` | Max `3k` tok/server · blocks Notion/Slack/Figma | `3` identical/60s · `40` calls/PR | Strict `exit 2` CI gate on cap/loop/DLP breach |
+
+---
+
+## Transparent Open Core (`$0`) + Ultra-Low-Cost Pro Packs (`$9 / $19 / $39` One-Time)
+
+The complete CLI, 32-model `BigInt` pricing engine, MCP X-Ray, circuit-breaker, DLP redactor, SQLite WAL SHA-256 audit store, native MCP server, Docker image, and offline browser studio are **MIT-licensed forever (`$0`)**.
+
+Optional commercial **BurnClamp Pro Packs** are strictly isolated from this public MIT repo (`0` `pro-packs/` or commercial `.zip` files in public Git) and delivered as instant License Key + reproducible `.zip` + `.sha256` via **Polar.sh (Merchant of Record)** with a [14-day money-back guarantee](./docs/refund.html):
+
+| Edition | One-Time Price | Target Buyer | Included Commercial Add-Ons |
+| :--- | :---: | :--- | :--- |
+| **MIT Open Core** | **`$0` Forever** | All developers | Full CLI, MCP X-Ray, 4 profiles, DLP redactor, SQLite WAL SHA-256 ledger, stdio MCP server, Docker, offline configurator |
+| **Solo Builder Pack** | **`$9` Once** *(Polar SKU pending mint)* | Indie devs & Claude/Cursor users | Multi-IDE hook pack (Claude Code `PreToolUse`/`PostToolUse`, Cursor/Windsurf/Cline guide), 15 pre-tuned MCP server pruning recipes, 240s prompt-cache TTL alert watcher |
+| **Agency Chargeback Pack** | **`$19` Once** *(up to 10 seats · Polar SKU pending mint)* | Agencies & AI studios | Everything in `$9` + multi-client retainer chargeback exporter (CWE-1236 CSV + printable HTML invoice), SSRF-hardened Slack/Discord/Teams alert router, n8n weekly margin workflow |
+| **Startup FinOps & Compliance Pack** | **`$39` Once** *(unlimited org seats + VAT/GST invoice · Polar SKU pending mint)* | Startups, CTOs & EU FinOps teams | Everything in `$19` + SHA-pinned org GitHub Actions PR cost gate, custom ReDoS-checked DLP builder, SOC2/ISO27001/EU AI Act evidence pack, unified **BurnClamp + DataExit Kit + RunnerFuse** CFO rollup script |
+
+---
+
+## Automated Verification Suite
+
+```bash
+npm test
+python tests/playwright-subpath-audit.py
+```
+
+## License & Transparency
+
+Licensed under [MIT](./LICENSE) © 2026 Nguyen Thanh Nhan / VeriStack Studio (`NGrey9`). Architected and verified under human oversight with AI-assisted scaffolding and 100% deterministic offline test coverage.

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "profile": "compliance",
+  "projectTag": "eu-core-platform",
+  "clientTag": "eu-regulated-org",
+  "currency": "EUR",
+  "eurRateBps": 9200,
+  "budgets": {
+    "maxSessionUsd": "15.00",
+    "maxDailyUsd": "75.00",
+    "maxMonthlyUsd": "600.00",
+    "warnAtPercent": 80
+  },
+  "mcpXray": {
+    "maxServerTokens": 5000,
+    "maxTotalToolTokens": 12000,
+    "maxSingleToolTokens": 350,
+    "allowedServers": ["dataexit-eu-act", "craguard"],
+    "blockedServers": ["firecrawl", "slack"]
+  },
+  "loopFuse": {
+    "maxIdenticalToolCalls": 3,
+    "windowSeconds": 60,
+    "maxTotalToolCallsPerSession": 60,
+    "cacheTtlSeconds": 300,
+    "minContextTokensForCacheWarn": 5000
+  },
+  "dlp": {
+    "enabled": true,
+    "tripOnSecretLeak": true,
+    "redactEmails": true,
+    "redactPaymentCards": true,
+    "redactIbans": true
+  }
+}

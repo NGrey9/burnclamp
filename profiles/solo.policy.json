@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0.0",
+  "profile": "solo",
+  "projectTag": "indie-app",
+  "currency": "USD",
+  "eurRateBps": 9200,
+  "budgets": {
+    "maxSessionUsd": "5.00",
+    "maxDailyUsd": "25.00",
+    "maxMonthlyUsd": "120.00",
+    "warnAtPercent": 75
+  },
+  "mcpXray": {
+    "maxServerTokens": 4500,
+    "maxTotalToolTokens": 15000,
+    "maxSingleToolTokens": 350,
+    "allowedServers": [],
+    "blockedServers": []
+  },
+  "loopFuse": {
+    "maxIdenticalToolCalls": 4,
+    "windowSeconds": 60,
+    "maxTotalToolCallsPerSession": 80,
+    "cacheTtlSeconds": 300,
+    "minContextTokensForCacheWarn": 5000
+  },
+  "dlp": {
+    "enabled": true,
+    "tripOnSecretLeak": false,
+    "redactEmails": false,
+    "redactPaymentCards": true,
+    "redactIbans": true
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0.0",
+  "profile": "ci-fleet",
+  "projectTag": "ci-autofix-runner",
+  "currency": "USD",
+  "eurRateBps": 9200,
+  "budgets": {
+    "maxSessionUsd": "2.00",
+    "maxDailyUsd": "15.00",
+    "maxMonthlyUsd": "150.00",
+    "warnAtPercent": 75
+  },
+  "mcpXray": {
+    "maxServerTokens": 3000,
+    "maxTotalToolTokens": 8000,
+    "maxSingleToolTokens": 300,
+    "allowedServers": [],
+    "blockedServers": ["notion", "slack", "figma", "firecrawl"]
+  },
+  "loopFuse": {
+    "maxIdenticalToolCalls": 3,
+    "windowSeconds": 60,
+    "maxTotalToolCallsPerSession": 40,
+    "cacheTtlSeconds": 300,
+    "minContextTokensForCacheWarn": 4000
+  },
+  "dlp": {
+    "enabled": true,
+    "tripOnSecretLeak": true,
+    "redactEmails": true,
+    "redactPaymentCards": true,
+    "redactIbans": true
+  }
+}

@@ -1,0 +1,109 @@
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
+
+const __dirname = resolve(fileURLToPath(import.meta.url), "..");
+const ROOT = resolve(__dirname, "..");
+const DOCS = join(ROOT, "docs");
+const HTML_FILES = ["index.html", "privacy.html", "terms.html", "refund.html"];
+const EXPECTED_CSP =
+  "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';";
+
+function walk(dir) {
+  const out = [];
+  for (const name of readdirSync(dir)) {
+    if (name === ".git" || name === "node_modules") continue;
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) out.push(...walk(full));
+    else out.push(full);
+  }
+  return out;
+}
+
+describe("BurnClamp Docs Strict-CSP, Zero-XSS, Zero-Leak & Browser Engine Parity", () => {
+  it("enforces Strict CSP (connect-src 'none'), 0 innerHTML/eval/inline handlers/styles, 0 CDNs, and valid ./ links", () => {
+    assert.equal(existsSync(join(DOCS, ".nojekyll")), true);
+    assert.equal(statSync(join(DOCS, ".nojekyll")).size, 0);
+
+    const forbidden = ["inner" + "HTML", "outer" + "HTML", "insertAdjacent" + "HTML", "document." + "write", "unsafe-" + "inline", "unsafe-" + "eval"];
+    const cdnRe = /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com/i;
+
+    for (const file of HTML_FILES) {
+      const html = readFileSync(join(DOCS, file), "utf8");
+      assert.match(html, /^<!DOCTYPE html>/i, `${file}: missing DOCTYPE`);
+      assert.ok(html.includes(`content="${EXPECTED_CSP}"`), `${file}: missing exact Strict CSP`);
+      assert.equal(/\son[a-z]+\s*=/i.test(html), false, `${file}: inline event handler forbidden`);
+      assert.equal(/\sstyle\s*=/i.test(html), false, `${file}: inline style forbidden`);
+      assert.equal(cdnRe.test(html), false, `${file}: external CDN forbidden`);
+      assert.equal(/https?:\/\/polar\.sh\/ngrey9-studio(?![/a-z])/i.test(html), false, `${file}: dead bare polar.sh/ngrey9-studio URL forbidden`);
+      for (const sink of forbidden) {
+        assert.equal(html.includes(sink), false, `${file}: forbidden token ${sink}`);
+      }
+      for (const m of html.matchAll(/\b(?:href|src)="(\.[^"#]+)/g)) {
+        const target = join(DOCS, m[1].slice(2));
+        assert.equal(existsSync(target), true, `${file}: broken local link ${m[1]}`);
+      }
+      assert.equal(/(?:href|src)="\/(?!\/)/.test(html), false, `${file}: root-absolute / breaks /burnclamp/ subpath`);
+    }
+
+    const appJs = readFileSync(join(DOCS, "app.js"), "utf8");
+    for (const sink of forbidden) {
+      assert.equal(appJs.includes(sink), false, `docs/app.js: forbidden token ${sink}`);
+    }
+    assert.equal(/\.style\./.test(appJs), false, "docs/app.js must not mutate .style.*");
+    assert.equal(/\beval\s*\(|\bnew\s+Function\s*\(/.test(appJs), false, "docs/app.js must not use eval/Function");
+  });
+
+  it("guarantees zero pro-packs/ directories, zero .zip leaks, and zero GH013 secrets inside public-core/", () => {
+    assert.equal(existsSync(join(ROOT, "pro-packs")), false);
+    assert.equal(existsSync(join(ROOT, "pro-pack")), false);
+
+    const gh013 = [
+      /gh[pousr]_[A-Za-z0-9]{20,}/,
+      /github_pat_[A-Za-z0-9_]{20,}/,
+      /AKIA[0-9A-Z]{16}/,
+      /sk_(?:live|test)_[A-Za-z0-9]{16,}/,
+      /sk-ant-[A-Za-z0-9_-]{20,}/,
+      /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
+    ];
+    for (const fp of walk(ROOT)) {
+      assert.equal(fp.endsWith(".zip"), false, `Unexpected .zip inside public-core/: ${fp}`);
+      if (/\.(ts|js|mjs|json|html|css|md|yml|jsonl)$/.test(fp)) {
+        const txt = readFileSync(fp, "utf8");
+        for (const re of gh013) {
+          assert.equal(re.test(txt), false, `GH013 literal matched in ${fp}: ${re}`);
+        }
+      }
+    }
+  });
+
+  it("verifies browser engine BigInt ROI, MCP Bloat X-Ray, and 4-profile artifact generator in node:vm", () => {
+    const appJs = readFileSync(join(DOCS, "app.js"), "utf8");
+    const sandbox = { globalThis: {} };
+    sandbox.globalThis = sandbox;
+    vm.runInNewContext(appJs, sandbox, { filename: "docs/app.js" });
+    const eng = sandbox.__burnclampStudioEngine;
+    assert.ok(eng);
+
+    const xray = eng.auditMcpBrowser(eng.XRAY_PRESETS.bloated, "claude-sonnet-4-5", 6000);
+    assert.ok(xray.totalTokens > 80_000);
+    assert.ok(xray.savingsPct >= 80);
+    assert.ok(xray.savingsMicroUsd > 0n);
+
+    const roi = eng.calculateSaasRoiCents("vantage-business", 19, 85);
+    assert.equal(roi.saas12mCents, 240_000n);
+    assert.equal(roi.bcCents, 1_900n);
+    assert.equal(roi.netTotal12mCents, 340_100n);
+    assert.equal(eng.formatUsdCents(roi.netTotal12mCents), "$3,401.00");
+
+    for (const prof of ["solo", "agency", "compliance", "ci-fleet"]) {
+      const arts = eng.buildArtifacts(prof, eng.PROFILE_DEFAULTS[prof]);
+      assert.equal(JSON.parse(arts.policy.content).profile, prof);
+      assert.ok(arts.docker.content.includes("network_mode: none"));
+      assert.ok(arts.gha.content.includes("actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"));
+    }
+  });
+});
