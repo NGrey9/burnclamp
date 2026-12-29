@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.ngrey9/burnclamp",
+  "name": "io.github.NGrey9/burnclamp",
   "title": "BurnClamp",
   "description": "Local AI agent & MCP FinOps circuit-breaker, context-bloat X-Ray, BigInt ledger & DLP redactor.",
   "version": "1.0.0",

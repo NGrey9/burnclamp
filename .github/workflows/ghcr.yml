@@ -22,7 +22,7 @@ concurrency:
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ngrey9/burnclamp
-  MCP_SERVER_NAME: io.github.ngrey9/burnclamp
+  MCP_SERVER_NAME: io.github.NGrey9/burnclamp
 
 jobs:
   publish-ghcr:

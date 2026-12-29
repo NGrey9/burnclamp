@@ -149,7 +149,7 @@ describe("BurnClamp Docs Strict-CSP, Zero-XSS, Zero-Leak & Browser Engine Parity
     assert.equal(existsSync(serverPath), true, "Missing root server.json");
     const serverJson = JSON.parse(readFileSync(serverPath, "utf8"));
     assert.equal(serverJson.$schema, "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json");
-    assert.equal(serverJson.name, "io.github.ngrey9/burnclamp");
+    assert.equal(serverJson.name, "io.github.NGrey9/burnclamp");
     assert.match(serverJson.name, /^[a-zA-Z0-9][a-zA-Z0-9.-]*[a-zA-Z0-9]\/[a-zA-Z0-9][a-zA-Z0-9._-]*[a-zA-Z0-9]$/);
     assert.equal(typeof serverJson.title, "string");
     assert.ok(serverJson.title.length >= 1 && serverJson.title.length <= 100);
@@ -190,7 +190,7 @@ describe("BurnClamp Docs Strict-CSP, Zero-XSS, Zero-Leak & Browser Engine Parity
     const dockerfile = readFileSync(join(ROOT, "Dockerfile"), "utf8");
     assert.match(dockerfile, /^FROM node:24-alpine\b/m, "Dockerfile must use clean Node 24 Alpine base image");
     assert.ok(
-      dockerfile.includes('io.modelcontextprotocol.server.name="io.github.ngrey9/burnclamp"'),
+      dockerfile.includes('io.modelcontextprotocol.server.name="io.github.NGrey9/burnclamp"'),
       "Dockerfile missing required Official MCP Registry OCI ownership LABEL",
     );
     assert.match(dockerfile, /^USER burnclamp\b/m, "Dockerfile must run as non-root user burnclamp");
@@ -225,11 +225,31 @@ describe("BurnClamp Docs Strict-CSP, Zero-XSS, Zero-Leak & Browser Engine Parity
     assert.match(ghcrYml, /\bpackages:\s*write\b/);
     assert.ok(ghcrYml.includes("ghcr.io"));
     assert.ok(ghcrYml.includes("ngrey9/burnclamp"));
-    assert.ok(ghcrYml.includes("io.github.ngrey9/burnclamp"));
+    assert.ok(ghcrYml.includes("io.github.NGrey9/burnclamp"));
     const usesMatches = [...ghcrYml.matchAll(/^\s*uses:\s*([^\s#]+)/gm)].map((m) => m[1]);
     assert.ok(usesMatches.length >= 6, `Expected >= 6 pinned actions in ghcr.yml, found ${usesMatches.length}`);
     for (const ref of usesMatches) {
       assert.match(ref, /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+@[0-9a-f]{40}$/, `Unpinned action in ghcr.yml: ${ref}`);
+    }
+
+    // 5. SHA-pinned Official MCP Registry GitHub OIDC publishing workflow (.github/workflows/mcp-registry-publish.yml)
+    const regWfPath = join(ROOT, ".github", "workflows", "mcp-registry-publish.yml");
+    assert.equal(existsSync(regWfPath), true, "Missing .github/workflows/mcp-registry-publish.yml");
+    const regWfYml = readFileSync(regWfPath, "utf8");
+    assert.equal(regWfYml.includes("\t"), false, "mcp-registry-publish.yml must not contain tab characters");
+    assert.match(regWfYml, /\bworkflow_dispatch:/);
+    assert.match(regWfYml, /\bid-token:\s*write\b/);
+    assert.match(regWfYml, /\bMCP_PUBLISHER_VERSION:\s*v\d+\.\d+\.\d+\b/);
+    assert.match(regWfYml, /\bMCP_PUBLISHER_LINUX_AMD64_SHA256:\s*[0-9a-f]{64}\b/);
+    assert.ok(regWfYml.includes("sha256sum -c -"), "mcp-registry-publish.yml must verify archive SHA-256");
+    assert.ok(regWfYml.includes("cosign verify-blob"), "mcp-registry-publish.yml must verify Sigstore Cosign bundle");
+    assert.ok(regWfYml.includes("./mcp-publisher validate"), "mcp-registry-publish.yml must run mcp-publisher validate");
+    assert.ok(regWfYml.includes("./mcp-publisher login github-oidc"), "mcp-registry-publish.yml must login via github-oidc");
+    assert.ok(regWfYml.includes("./mcp-publisher publish"), "mcp-registry-publish.yml must run mcp-publisher publish");
+    const regUses = [...regWfYml.matchAll(/^\s*uses:\s*([^\s#]+)/gm)].map((m) => m[1]);
+    assert.ok(regUses.length >= 3, `Expected >= 3 pinned actions in mcp-registry-publish.yml, found ${regUses.length}`);
+    for (const ref of regUses) {
+      assert.match(ref, /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+@[0-9a-f]{40}$/, `Unpinned action in mcp-registry-publish.yml: ${ref}`);
     }
   });
 });

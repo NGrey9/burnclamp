@@ -1,6 +1,6 @@
 FROM node:24-alpine
 
-LABEL io.modelcontextprotocol.server.name="io.github.ngrey9/burnclamp" \
+LABEL io.modelcontextprotocol.server.name="io.github.NGrey9/burnclamp" \
       org.opencontainers.image.title="BurnClamp MCP Server" \
       org.opencontainers.image.description="Local AI agent & MCP FinOps circuit-breaker, context-bloat X-Ray, BigInt ledger & DLP redactor." \
       org.opencontainers.image.url="https://ngrey9.github.io/burnclamp/" \
