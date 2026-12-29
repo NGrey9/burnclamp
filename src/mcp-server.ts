@@ -25,6 +25,13 @@ const TOOLS = [
     name: "burnclamp_budget_status",
     description:
       "Evaluate AI agent session token events against a BurnClamp FinOps profile (solo, agency, compliance, ci-fleet) using BigInt micro-USD math, detecting spend cap breaches, 5-min prompt-cache TTL cliffs, tool-call loops, and DLP secret leaks.",
+    annotations: {
+      title: "Evaluate BurnClamp Budget & Circuit Status",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: "object",
       required: ["events"],
@@ -50,6 +57,13 @@ const TOOLS = [
     name: "burnclamp_audit_mcp_config",
     description:
       "X-Ray a claude_desktop_config.json, .cursor/mcp.json, .vscode/mcp.json, or raw tools/list JSON to measure per-server upfront context token bloat, BigInt monthly waste, and emit a pruned .mcp.pruned.json config.",
+    annotations: {
+      title: "X-Ray MCP Configuration Context Bloat",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: "object",
       required: ["config"],

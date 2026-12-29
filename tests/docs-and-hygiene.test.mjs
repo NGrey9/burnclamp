@@ -140,4 +140,96 @@ describe("BurnClamp Docs Strict-CSP, Zero-XSS, Zero-Leak & Browser Engine Parity
       assert.ok(arts.gha.content.includes("actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"));
     }
   });
+
+  it("validates Official MCP Registry server.json (2025-12-11), glama.json, Glama-ready Dockerfile/.dockerignore & SHA-pinned ghcr.yml", () => {
+    const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
+
+    // 1. Official MCP Registry server.json (schema 2025-12-11 + oci.go rules)
+    const serverPath = join(ROOT, "server.json");
+    assert.equal(existsSync(serverPath), true, "Missing root server.json");
+    const serverJson = JSON.parse(readFileSync(serverPath, "utf8"));
+    assert.equal(serverJson.$schema, "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json");
+    assert.equal(serverJson.name, "io.github.ngrey9/burnclamp");
+    assert.match(serverJson.name, /^[a-zA-Z0-9][a-zA-Z0-9.-]*[a-zA-Z0-9]\/[a-zA-Z0-9][a-zA-Z0-9._-]*[a-zA-Z0-9]$/);
+    assert.equal(typeof serverJson.title, "string");
+    assert.ok(serverJson.title.length >= 1 && serverJson.title.length <= 100);
+    assert.equal(typeof serverJson.description, "string");
+    assert.ok(
+      serverJson.description.length >= 1 && serverJson.description.length <= 100,
+      `server.json description must be 1..100 chars (got ${serverJson.description.length})`,
+    );
+    assert.equal(serverJson.version, pkg.version);
+    assert.match(serverJson.version, /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/);
+    assert.notEqual(serverJson.version, "latest");
+    assert.equal(serverJson.websiteUrl, "https://ngrey9.github.io/burnclamp/");
+    assert.deepEqual(serverJson.repository, {
+      url: "https://github.com/NGrey9/burnclamp",
+      source: "github",
+      id: "1516353406",
+    });
+
+    assert.ok(Array.isArray(serverJson.packages) && serverJson.packages.length === 1);
+    const ociPkg = serverJson.packages[0];
+    assert.equal(ociPkg.registryType, "oci");
+    assert.equal(ociPkg.identifier, `ghcr.io/ngrey9/burnclamp:v${pkg.version}`);
+    assert.equal(ociPkg.runtimeHint, "docker");
+    assert.deepEqual(ociPkg.transport, { type: "stdio" });
+    // Hard Official MCP Registry oci.go rejections:
+    assert.equal("registryBaseUrl" in ociPkg, false, "OCI package must NOT specify registryBaseUrl");
+    assert.equal("version" in ociPkg, false, "OCI package must NOT specify version (embedded in identifier tag)");
+    assert.equal("fileSha256" in ociPkg, false, "OCI package must NOT specify fileSha256");
+
+    // 2. Glama ownership manifest (glama.json)
+    const glamaPath = join(ROOT, "glama.json");
+    assert.equal(existsSync(glamaPath), true, "Missing root glama.json");
+    const glamaJson = JSON.parse(readFileSync(glamaPath, "utf8"));
+    assert.equal(glamaJson.$schema, "https://glama.ai/mcp/schemas/server.json");
+    assert.deepEqual(glamaJson.maintainers, ["NGrey9"]);
+
+    // 3. Glama-introspection-ready Dockerfile & .dockerignore
+    const dockerfile = readFileSync(join(ROOT, "Dockerfile"), "utf8");
+    assert.match(dockerfile, /^FROM node:24-alpine\b/m, "Dockerfile must use clean Node 24 Alpine base image");
+    assert.ok(
+      dockerfile.includes('io.modelcontextprotocol.server.name="io.github.ngrey9/burnclamp"'),
+      "Dockerfile missing required Official MCP Registry OCI ownership LABEL",
+    );
+    assert.match(dockerfile, /^USER burnclamp\b/m, "Dockerfile must run as non-root user burnclamp");
+    assert.match(
+      dockerfile,
+      /^CMD \["node", "src\/mcp-server\.ts"\]\s*$/m,
+      'Dockerfile must start native MCP stdio server via CMD ["node", "src/mcp-server.ts"]',
+    );
+    assert.equal(
+      /^ENTRYPOINT\s+\["node",\s*"src\/cli\.ts"\]/m.test(dockerfile),
+      false,
+      "Dockerfile must not lock ENTRYPOINT to src/cli.ts (breaks Glama MCP stdio introspection)",
+    );
+
+    const dockerignorePath = join(ROOT, ".dockerignore");
+    assert.equal(existsSync(dockerignorePath), true, "Missing root .dockerignore");
+    const dockerignore = readFileSync(dockerignorePath, "utf8");
+    for (const entry of [".git", ".github", "docs", "tests", "pro-packs", "*.zip", ".env"]) {
+      assert.ok(
+        dockerignore.split(/\r?\n/).some((line) => line.trim() === entry),
+        `.dockerignore missing required exclusion "${entry}"`,
+      );
+    }
+
+    // 4. SHA-pinned GHCR publishing workflow (.github/workflows/ghcr.yml)
+    const ghcrPath = join(ROOT, ".github", "workflows", "ghcr.yml");
+    assert.equal(existsSync(ghcrPath), true, "Missing .github/workflows/ghcr.yml");
+    const ghcrYml = readFileSync(ghcrPath, "utf8");
+    assert.equal(ghcrYml.includes("\t"), false, "ghcr.yml must not contain tab characters");
+    assert.match(ghcrYml, /tags:\s*\r?\n\s*-\s*"v\*"/);
+    assert.match(ghcrYml, /\bworkflow_dispatch:/);
+    assert.match(ghcrYml, /\bpackages:\s*write\b/);
+    assert.ok(ghcrYml.includes("ghcr.io"));
+    assert.ok(ghcrYml.includes("ngrey9/burnclamp"));
+    assert.ok(ghcrYml.includes("io.github.ngrey9/burnclamp"));
+    const usesMatches = [...ghcrYml.matchAll(/^\s*uses:\s*([^\s#]+)/gm)].map((m) => m[1]);
+    assert.ok(usesMatches.length >= 6, `Expected >= 6 pinned actions in ghcr.yml, found ${usesMatches.length}`);
+    for (const ref of usesMatches) {
+      assert.match(ref, /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+@[0-9a-f]{40}$/, `Unpinned action in ghcr.yml: ${ref}`);
+    }
+  });
 });

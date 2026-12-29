@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ngrey9/burnclamp",
+  "title": "BurnClamp",
+  "description": "Local AI agent & MCP FinOps circuit-breaker, context-bloat X-Ray, BigInt ledger & DLP redactor.",
+  "version": "1.0.0",
+  "websiteUrl": "https://ngrey9.github.io/burnclamp/",
+  "repository": {
+    "url": "https://github.com/NGrey9/burnclamp",
+    "source": "github",
+    "id": "1516353406"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/ngrey9/burnclamp:v1.0.0",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

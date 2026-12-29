@@ -42,11 +42,15 @@ node src/cli.ts report --db ledger.sqlite --format csv --out chargeback.csv
 node src/cli.ts audit-verify --db ledger.sqlite
 ```
 
-### Run via Docker (Non-Root Alpine · Read-Only Friendly)
+### Run via Docker / GHCR (Non-Root Alpine · MCP `stdio` Default · Read-Only Friendly)
 
 ```bash
+# Run as an isolated local stdio MCP server (Glama & Official MCP Registry OCI image)
+docker run -i --rm --network none ghcr.io/ngrey9/burnclamp:v1.0.0
+
+# Or build locally and run the CLI X-Ray command
 docker build -t burnclamp .
-docker run --rm -v "$(pwd)/fixtures:/data:ro" burnclamp xray /data/mcp-bloated-6servers.json --format md
+docker run --rm -v "$(pwd)/fixtures:/data:ro" burnclamp node src/cli.ts xray /data/mcp-bloated-6servers.json --format md
 ```
 
 ### Connect Native `stdio` MCP Server (Claude Desktop / Cursor / Claude Code)
