@@ -83,7 +83,7 @@ def main():
                 page.locator('[data-pro-sample="team-rollup"]').click()
                 assert "UNIFIED_CFO_FINOPS_ROLLUP_V1" in page.locator("#pro-sample-preview").inner_text()
 
-                # Verify exact 3 live Polar.sh checkout anchors & zero pending-mint placeholders
+                # Verify exact 4 live Polar.sh checkout anchors (3 tiers + $49 bundle) & zero pending-mint placeholders
                 polar_anchors = page.evaluate(
                     """() => Array.from(document.querySelectorAll('a[href^="https://buy.polar.sh/"]'))
                       .map((a) => ({
@@ -96,6 +96,7 @@ def main():
                     "https://buy.polar.sh/polar_cl_pU3ngu6wN1TKhyR8FjNNkXLnlZWBPOpqKQ74B48V3yM",
                     "https://buy.polar.sh/polar_cl_Q3N77m9KDWeIUmbHWWhPd9IZoivWlhNEWR94H0sZx3h",
                     "https://buy.polar.sh/polar_cl_ip6Q4liImTa6AukpEtmfyLCRT2JBkiQ6raHj50oRIyj",
+                    "https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC",
                 }
                 assert {a["href"] for a in polar_anchors} == expected_polar, f"{label}: Polar anchors mismatch {polar_anchors}"
                 for a in polar_anchors:
@@ -110,7 +111,7 @@ def main():
                 assert len(console_errs) == 0, f"{label}: console errors {console_errs}"
                 assert len(page_errs) == 0, f"{label}: page errors {page_errs}"
                 assert len(failed_reqs) == 0, f"{label}: failed requests {failed_reqs}"
-                print(f"[PASS] {label}: 0px overflow, 4/4 interactive tabs, XSS=None, 3/3 legal pages 200, 0 errors")
+                print(f"[PASS] {label}: 0px overflow, 4/4 interactive tabs, XSS=None, 4/4 live Polar links, 3/3 legal pages 200, 0 errors")
                 page.close()
             browser.close()
         httpd.shutdown()

@@ -80,11 +80,12 @@ describe("BurnClamp Docs Strict-CSP, Zero-XSS, Zero-Leak & Browser Engine Parity
     }
   });
 
-  it("verifies exact 3 live Polar.sh checkout URLs, safe target/rel attributes, 0 pending-mint leftovers, and Pro ZIP SHA-256 digests", () => {
+  it("verifies exact 4 live Polar.sh checkout URLs (3 tiers + $49 bundle), safe target/rel attributes, 0 pending-mint leftovers, and Pro ZIP SHA-256 digests", () => {
     const expectedPolar = new Set([
       "https://buy.polar.sh/polar_cl_pU3ngu6wN1TKhyR8FjNNkXLnlZWBPOpqKQ74B48V3yM",
       "https://buy.polar.sh/polar_cl_Q3N77m9KDWeIUmbHWWhPd9IZoivWlhNEWR94H0sZx3h",
       "https://buy.polar.sh/polar_cl_ip6Q4liImTa6AukpEtmfyLCRT2JBkiQ6raHj50oRIyj",
+      "https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC",
     ]);
     const expectedShas = [
       "019aabb93bcd0c9c4475087d33cc0956810655b04f46c5b1d506a2c3575e9635",
@@ -99,7 +100,7 @@ describe("BurnClamp Docs Strict-CSP, Zero-XSS, Zero-Leak & Browser Engine Parity
     assert.equal(/pending-mint|pending\s+mint/i.test(readmeMd), false, "README.md still has pending-mint placeholder");
 
     const indexPolar = [...indexHtml.matchAll(/https:\/\/buy\.polar\.sh\/[A-Za-z0-9_-]+/g)].map((m) => m[0]);
-    assert.equal(indexPolar.length, 3, `Expected 3 live Polar.sh links in docs/index.html, got ${indexPolar.length}`);
+    assert.equal(indexPolar.length, 4, `Expected 4 live Polar.sh links in docs/index.html, got ${indexPolar.length}`);
     assert.deepEqual(new Set(indexPolar), expectedPolar, "docs/index.html Polar.sh checkout URLs mismatch");
 
     for (const url of expectedPolar) {
