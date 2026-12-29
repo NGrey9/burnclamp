@@ -6,6 +6,8 @@
 [![Node.js >= 24](https://img.shields.io/badge/Node.js-%3E%3D24%20(0%20Deps)-38bdf8.svg)](./package.json)
 [![BigInt Micro-USD](https://img.shields.io/badge/Math-BigInt%201e--6%20USD-f59e0b.svg)](./src/core/microcent-ledger.ts)
 [![Strict CSP Offline](https://img.shields.io/badge/Studio-Strict%20CSP%20Offline-a855f7.svg)](./docs/index.html)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ngrey9-burnclamp-ae224cca/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ngrey9-burnclamp-ae224cca)
+
 
 - **Live Offline Strict-CSP Configurator & MCP X-Ray:** [https://ngrey9.github.io/burnclamp/](https://ngrey9.github.io/burnclamp/) (`connect-src 'none'`, `0` telemetry, `0` uploads)
 - **Zero-Dependency Runtime:** Pure Node.js `>= 24` TypeScript + built-in `node:sqlite` WAL (`"dependencies": {}`) + non-root Alpine `Dockerfile`
