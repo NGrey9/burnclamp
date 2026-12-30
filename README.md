@@ -111,6 +111,21 @@ npm test
 python tests/playwright-subpath-audit.py
 ```
 
+---
+
+## VeriStack 4-Pillar Local Guardrail Suite
+
+All 4 local-first guardrails run with **0 runtime dependencies**, **Node.js 24+**, **Strict CSP offline browser workbenches**, **MIT Open Core**, and verified **Official MCP Registry** (`io.github.NGrey9/*`) + **GHCR** OCI images:
+
+| Pillar | Focus | Offline Workbench | GitHub & Official MCP Registry |
+| :--- | :--- | :--- | :--- |
+| **BurnClamp** *(this repo)* | AI Agent & MCP FinOps · `BigInt` Micro-USD · Bloat X-Ray | [ngrey9.github.io/burnclamp/](https://ngrey9.github.io/burnclamp/) | `io.github.NGrey9/burnclamp` |
+| **PinFence** | MCP Tool-Poisoning · `O(n)` Tag-Block Decoder · `mcp.lock.json` | [ngrey9.github.io/pinfence/](https://ngrey9.github.io/pinfence/) | [NGrey9/pinfence](https://github.com/NGrey9/pinfence) (`io.github.NGrey9/pinfence`) |
+| **HookGuard** | 7-Scheme RFC 4231 HMAC Verifier · `20->100` Loopback Chaos | [ngrey9.github.io/hookguard/](https://ngrey9.github.io/hookguard/) | [NGrey9/hookguard](https://github.com/NGrey9/hookguard) (`io.github.NGrey9/hookguard`) |
+| **RowFence** | 12 Postgres/Supabase RLS Rules · 4×4 Matrix · pgTAP Gen | [ngrey9.github.io/rowfence/](https://ngrey9.github.io/rowfence/) | [NGrey9/rowfence](https://github.com/NGrey9/rowfence) (`io.github.NGrey9/rowfence`) |
+
+Explore all 14 local-first kits & 8 Official MCP Registry servers at **[VeriStack Studio](https://ngrey9.github.io/veristack-studio/)** or save `$48` with the **[$49 All-in-One Bundle (Polar.sh)](https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC)**.
+
 ## License & Transparency
 
 Licensed under [MIT](./LICENSE) © 2026 Nguyen Thanh Nhan / VeriStack Studio (`NGrey9`). Architected and verified under human oversight with AI-assisted scaffolding and 100% deterministic offline test coverage.

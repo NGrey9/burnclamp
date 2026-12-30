@@ -1,0 +1,56 @@
+# BurnClamp v1.0.0
+
+> Local-first, zero-dependency BYOK AI Agent & MCP FinOps circuit-breaker, MCP `tools/list` context-bloat X-Ray, 32-model `BigInt` micro-USD ledger, Luhn/MOD-97 DLP redactor, tamper-evident `node:sqlite` WAL SHA-256 audit chain, native `stdio` MCP server, and 4-tab Strict-CSP offline browser studio.
+
+## Canonical Links & Distribution
+
+- [Offline Strict-CSP Studio](https://ngrey9.github.io/burnclamp/): 4-tab browser configurator (`connect-src 'none'`, 0 telemetry, 0 uploads)
+- [MIT Open-Source Repository](https://github.com/NGrey9/burnclamp): Zero runtime or dev dependencies (`Node.js >= 24`, Release `v1.0.0`: `https://github.com/NGrey9/burnclamp/releases/tag/v1.0.0`)
+- **Official MCP Registry Namespace:** `io.github.NGrey9/burnclamp`
+- **Public GHCR OCI Image:** `ghcr.io/ngrey9/burnclamp:v1.0.0` (non-root Alpine container, default `stdio` MCP transport)
+- **MCP `stdio` Tools:** `burnclamp_budget_status`, `burnclamp_audit_mcp_config`
+- [Privacy Policy](https://ngrey9.github.io/burnclamp/privacy.html) · [Terms of Service](https://ngrey9.github.io/burnclamp/terms.html) · [14-Day Refund Policy](https://ngrey9.github.io/burnclamp/refund.html)
+
+## CLI & Air-Gapped Container Commands
+
+```bash
+# 1. X-Ray MCP config bloat & emit pruned .mcp.pruned.json
+node src/cli.ts xray fixtures/mcp-bloated-6servers.json --model claude-sonnet-4-5 --emit-pruned .mcp.pruned.json --format md
+
+# 2. Initialize a policy profile (solo | agency | compliance | ci-fleet)
+node src/cli.ts init --profile agency --project client-portal --client acme-corp --out burnclamp.policy.json
+
+# 3. Run deterministic spend/loop/cache-TTL/DLP circuit-breaker (exit 0 = PASS, exit 2 = TRIPPED)
+node src/cli.ts guard fixtures/claude-session-runaway.jsonl --policy profiles/agency.policy.json --db ledger.sqlite --format md
+
+# 4. Export CWE-1236 formula-safe chargeback CSV & verify SHA-256 SQLite WAL chain
+node src/cli.ts report --db ledger.sqlite --format csv --out chargeback.csv
+node src/cli.ts audit-verify --db ledger.sqlite
+
+# 5. Run native stdio MCP server locally or air-gapped via GHCR OCI
+node src/mcp-server.ts
+docker run -i --rm --network none ghcr.io/ngrey9/burnclamp:v1.0.0
+```
+
+## Empirical Verification & Benchmarks
+
+- **Runtime Dependencies:** `0` (`"dependencies": {}`, `"devDependencies": {}`; built-in `node:sqlite` WAL)
+- **Pricing Precision:** Exact `BigInt` micro-USD (`1e-6` USD) across 32 frontier AI models (zero IEEE-754 float drift)
+- **Verified MCP Bloat X-Ray Fixture (`fixtures/mcp-bloated-6servers.json` on `claude-sonnet-4-5`):** Detects `85,300` upfront tokens (`42.65%` of 200k context window across 6 servers / 136 tools), prunes to `1,800` tokens (`-98%` upfront tax reduction, `$105.21/mo` projected savings)
+- **Automated Test Suite:** `npm test` (12/12 unit, CLI E2E, live stdio MCP E2E, browser VM parity & Strict-CSP hygiene tests) + Playwright Chromium subpath audit (`desktop-1440` & `mobile-390`, `0px` overflow, `XSS=None`)
+
+## Commercial Pro Packs (Polar.sh Merchant of Record · USD · 14-Day Refund)
+
+MIT Open Core stays `$0` forever. Optional commercial Pro Packs (instant License Key + reproducible SHA-256 verified `.zip` archive via [Polar.sh Customer Portal](https://polar.sh/ngrey9-studio/portal)):
+
+- **Solo Builder Pack (`$9` one-time · `BCLAMP-SOLO-`, 3 activations):** `https://buy.polar.sh/polar_cl_pU3ngu6wN1TKhyR8FjNNkXLnlZWBPOpqKQ74B48V3yM` (`burnclamp-solo-v1.0.0.zip`, `80,035 B`, SHA-256 `019aabb93bcd0c9c4475087d33cc0956810655b04f46c5b1d506a2c3575e9635`)
+- **Agency Chargeback Pack (`$19` one-time · `BCLAMP-AGENCY-`, 10 activations):** `https://buy.polar.sh/polar_cl_Q3N77m9KDWeIUmbHWWhPd9IZoivWlhNEWR94H0sZx3h` (`burnclamp-agency-v1.0.0.zip`, `85,772 B`, SHA-256 `21341862f65e93de7454ab6958737668e47ad58d650e611137b4c6ec1af89616`)
+- **Startup FinOps & Compliance Pack (`$39` one-time · `BCLAMP-TEAM-`, 50 activations):** `https://buy.polar.sh/polar_cl_ip6Q4liImTa6AukpEtmfyLCRT2JBkiQ6raHj50oRIyj` (`burnclamp-team-v1.0.0.zip`, `90,428 B`, SHA-256 `6f50387b9f2f717519029f09fbb010260a13facf453e047cc74479f5cf14bc5d`)
+- **VeriStack MCP Security + FinOps All-in-One Bundle (`$49` one-time · Save `$48`):** `https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC` (BurnClamp Team `$39` + PinFence SecOps `$39` + DataExit Starter `$19`, 6 instant Polar.sh benefits)
+
+## VeriStack 4-Pillar Local Guardrail Suite
+
+- [PinFence](https://ngrey9.github.io/pinfence/) (`io.github.NGrey9/pinfence`): MCP Tool-Poisoning Scanner, `O(n)` Tag-Block Unicode Decoder & SHA-256 `mcp.lock.json` Verifier
+- [HookGuard](https://ngrey9.github.io/hookguard/) (`io.github.NGrey9/hookguard`): 7-Scheme RFC 4231 HMAC Webhook Verifier, `O(n)` Handler Auditor & Loopback Chaos Runner
+- [RowFence](https://ngrey9.github.io/rowfence/) (`io.github.NGrey9/rowfence`): 12-Rule PostgreSQL & Supabase RLS Auditor, 4×4 Tenant Matrix & pgTAP Generator
+- [VeriStack Studio Catalog](https://ngrey9.github.io/veristack-studio/): Full catalog of 8 Official MCP Registry servers, 14 local-first commercial kits & `.well-known/ai-catalog.json`
